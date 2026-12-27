@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>饭咪 MealMate｜四页作品集</title>
+<style>
+  :root{--bg:#1C1714;--fg:#FBF7F0;--dim:#A79C90;--gold:#FFD54F}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--fg);font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}
+  header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:18px;
+    padding:12px 24px;background:rgba(28,23,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(251,247,240,.14)}
+  header h1{font-size:16px;font-weight:700;margin:0;letter-spacing:.04em}
+  header .meta{font-size:13px;color:var(--dim)}
+  header a{margin-left:auto;font-size:13px;color:var(--bg);background:var(--gold);
+    text-decoration:none;padding:7px 14px;border-radius:999px;font-weight:700}
+  header a:hover{background:#FFE082}
+  #wrap{position:relative;width:100%;overflow:hidden}
+  #frame{position:absolute;left:0;top:0;width:1920px;height:4320px;border:0;
+    transform-origin:0 0;background:#FBF7F0}
+  footer{padding:18px 24px 34px;font-size:13px;color:var(--dim);text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <h1>饭咪 MealMate｜四页作品集</h1>
+  <span class="meta">1920 × 1080 · 四页</span>
+  <a href="mealmate-folio.pdf" download="饭咪MealMate-四页作品集.pdf">下载 PDF（3.6 MB）</a>
+</header>
+<div id="wrap">
+  <iframe id="frame" src="index.html" scrolling="no" title="饭咪 MealMate 四页作品集"></iframe>
+</div>
+<footer>共 4 页 · 上下滚动查看</footer>
+<script>
+  const frame = document.getElementById('frame'), wrap = document.getElementById('wrap');
+  function fit(){
+    const s = Math.min(1, (wrap.clientWidth - 32) / 1920);
+    frame.style.transform = 'scale(' + s + ')';
+    wrap.style.height = (4320 * s) + 'px';
+  }
+  fit(); addEventListener('resize', fit);
+</script>
+</body>
+</html>
