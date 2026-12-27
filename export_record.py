@@ -14,6 +14,9 @@ SIDS = [
     '20261227_090415_0aa427',
 ]
 MODEL_LABEL = {'claude-opus-5-6': 'Claude Opus 5.6', 'deepseek-v4.1-flash': 'DeepSeek V4.1 Flash'}
+SESS_NOTE = {'20261227_054258_6b6d97': '　·　子任务：用视觉模型逐张描述素材',
+             '20261227_090415_0aa427': '　·　收尾：重导 PDF、部署、交付'}
+SESS_HEAD = {'20261227_054258_6b6d97': '（子任务：素材描述）'}
 
 os.makedirs(OUT, exist_ok=True)
 c = sqlite3.connect(DB)
@@ -89,6 +92,7 @@ E = html.escape
 parts = []
 seen_sess = set()
 n_user = sum(1 for e in events if e['role'] == 'user')
+n_tool = sum(1 for e in events if e['role'] == 'tool')
 n_asst = sum(1 for e in events if e['role'] == 'assistant')
 for e in events:
     if e['role'] == 'session_meta':
@@ -98,8 +102,8 @@ for e in events:
         m, t, s0, s1, mc, tc = sess_meta[e['session']]
         parts.append(
             f'<div class="sess"><span class="sbadge">{E(MODEL_LABEL.get(m, m or ""))}</span>'
-            f'<b>会话 {len(seen_sess)}</b> <code>{E(e["session"])}</code>'
-            f'<span class="sdim">开始 {fmt(s0)}　消息 {mc}　工具 {tc}</span></div>')
+            f'<b>会话 {len(seen_sess)}{SESS_HEAD.get(e["session"], "")}</b> <code>{E(e["session"])}</code>'
+            f'<span class="sdim">开始 {fmt(s0)}　消息 {mc}　工具 {tc}{SESS_NOTE.get(e["session"], "")}</span></div>')
     ts = fmt(e['ts'])
     if e['role'] == 'user':
         parts.append(
@@ -169,7 +173,7 @@ footer{{padding:0 32px 60px;color:var(--ink3);font-size:13px}}
 <body>
 <header>
   <h1>饭咪 MealMate｜四页作品集 · 完整执行记录</h1>
-  <div class="meta">导出 {datetime.datetime.now().strftime('%Y-%m-%d %H:%M')}　·　会话 <b>{len(SIDS)}</b> 段　·　消息 <b>{n_user+n_asst}</b> 条（用户 {n_user}／助手 {n_asst}）　·　工具调用 <b>{n_tools}</b> 次　·　模型 <b>Claude Opus 5.6</b>（主体）+ <b>DeepSeek V4.1 Flash</b>（收尾）<br>
+  <div class="meta">导出 {datetime.datetime.now().strftime('%Y-%m-%d %H:%M')}　·　会话 <b>{len(SIDS)}</b> 段　·　消息 <b>{n_user+n_asst+n_tool}</b> 条（用户 {n_user}／助手 {n_asst}／工具输出 {n_tool}）　·　工具调用 <b>{n_tools}</b> 次　·　模型 <b>Claude Opus 5.6</b>（主体）+ <b>DeepSeek V4.1 Flash</b>（收尾）<br>
   原始文本：<a href="transcript.md">transcript.md</a>　·　<a href="transcript.jsonl">transcript.jsonl</a></div>
 </header>
 <div class="bar">
