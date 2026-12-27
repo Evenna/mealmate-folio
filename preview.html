@@ -12,9 +12,11 @@
     padding:12px 24px;background:rgba(28,23,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(251,247,240,.14)}
   header h1{font-size:16px;font-weight:700;margin:0;letter-spacing:.04em}
   header .meta{font-size:13px;color:var(--dim)}
-  header a{margin-left:auto;font-size:13px;color:var(--bg);background:var(--gold);
-    text-decoration:none;padding:7px 14px;border-radius:999px;font-weight:700}
-  header a:hover{background:#FFE082}
+  header nav{margin-left:auto;display:flex;gap:10px;align-items:center}
+  header a{font-size:13px;color:var(--bg);background:var(--gold);
+    text-decoration:none;padding:7px 14px;border-radius:999px;font-weight:700;white-space:nowrap}
+  header a.gh{background:transparent;color:var(--fg);border:1px solid rgba(251,247,240,.28)}
+  header a:hover{background:#FFE082;color:var(--bg)}
   #wrap{position:relative;width:100%;overflow:hidden}
   #frame{position:absolute;left:0;top:0;width:1920px;height:4320px;border:0;
     transform-origin:0 0;background:#FBF7F0}
@@ -25,7 +27,9 @@
 <header>
   <h1>饭咪 MealMate｜四页作品集</h1>
   <span class="meta">1920 × 1080 · 四页</span>
-  <a href="mealmate-folio.pdf" download="饭咪MealMate-四页作品集.pdf">下载 PDF（3.6 MB）</a>
+  <nav><a href="mealmate-folio.pdf" download="饭咪MealMate-四页作品集.pdf">下载 PDF（3.6 MB）</a>
+  <a class="gh" href="spec.html">排版说明</a>
+  <a class="gh" href="record/index.html">执行记录</a></nav>
 </header>
 <div id="wrap">
   <iframe id="frame" src="index.html" scrolling="no" title="饭咪 MealMate 四页作品集"></iframe>

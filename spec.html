@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>饭咪 MealMate｜排版说明</title><style>
+:root{--paper:#FBF7F0;--card:#FFFDF8;--ink:#2B2520;--ink2:#5E544A;--line:rgba(43,37,32,.14)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.75}
+main{max-width:900px;margin:0 auto;padding:40px 28px 90px}
+h1{font-size:27px;margin:0 0 6px}h2{font-size:18px;margin:34px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+p,li{color:var(--ink2)}ul{padding-left:20px;margin:6px 0}li{margin:3px 0}
+code{background:#F1EADC;padding:1px 6px;border-radius:5px;font-size:13px;color:var(--ink)}
+table{border-collapse:collapse;width:100%;margin:10px 0;background:var(--card);font-size:14px}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left}th{background:#F1EADC}
+a{color:var(--ink2)}
+</style></head><body><main>
+<h1>饭咪 MealMate｜四页作品集 · 排版说明</h1>
+<h2>文件</h2>
+<ul><ul><li><code>index.html</code>：唯一交付文件，单文件、内联 CSS、无脚本、无外链、无外部字体，图表为内联 SVG。</li>
+<li><code>assets/M01.png</code>–<code>M20.png</code>：候选素材（20 张）；实际用到 <code>M01–M09</code>、<code>M11–M13</code>、<code>M15–M19</code>。</li>
+<li><code>preview.html</code>：在线预览壳（等比缩放四页 + 下载 PDF），不属于交付物。</li>
+<li><code>mealmate-folio.pdf</code>：Chrome 打印导出，4 页，1440×810 pt（=1920×1080 px @96dpi）。</li>
+<li><code>render_check.py</code>：渲染 + 溢出/字号/裁切检查 + 导出 PDF 的脚本。</li>
+<li><code>export_record.py</code>：把 Hermes 会话数据库里的执行记录导出成 <code>record/</code>。</li>
+<li><code>record/</code>：完整执行记录（<code>index.html</code> 可读版、<code>transcript.md</code>、<code>transcript.jsonl</code>）。</li>
+</ul><h2>画布与栅格</h2>
+<ul><li><code>@page{size:1920px 1080px;margin:0}</code>，四个同级 <code>section.page</code>，每页固定 1920×1080，<code>page-break-after:always</code>，恰好四页。</li>
+<li>页面内边距：上 48 / 左右 64 / 下 26 px。</li>
+<li>纵向骨架（flex 列）：<code>.head</code> 页头（底部 2px 墨线）→ <code>.body</code>（<code>flex:1</code>，每页各自 grid 行高）→ <code>.foot</code> 页脚（高 44px，细线 + 页号）。</li>
+<li>页头字号：eyebrow 22（字距 .14em）／h1 50px 衬线／右侧 <code>.sub</code> 23px 说明 ≤980px。</li>
+<li>每页 <code>.body</code> 栅格：P1 <code>896px 1fr</code>（左：2 张场景图 + 三类需求，右：四张数据卡）；P2 <code>1fr 1.34fr auto</code>（路线图 + 两排节点 + 回顾条）；P3 <code>380px 1fr</code>（上排 设备·同步·四区，下排 四步流程 + 45px 深色规范条）；P4 <code>370px 1fr</code>（上排 事件·四维·16 型，下排 公式 + 三条曲线）。</li>
+<li>列距 18–24px，卡片圆角 10–14px，描边 <code>rgba(43,37,32,.13)</code>／重线 <code>.24</code>。</li>
+</ul><h2>色板</h2>
+<table><thead><tr><th>用途</th><th>值</th></tr></thead><tbody><tr><td>纸底 <code>--paper</code></td><td><code>#FBF7F0</code></td></tr><tr><td>卡片 <code>--card</code></td><td><code>#FFFDF8</code></td></tr><tr><td>主墨 <code>--ink</code></td><td><code>#2B2520</code></td></tr><tr><td>次墨 <code>--ink2</code></td><td><code>#5E544A</code></td></tr><tr><td>辅助 <code>--ink3</code></td><td><code>#8E8377</code></td></tr><tr><td>强调金 <code>--gold</code></td><td><code>#FFD54F</code></td></tr><tr><td>金深 <code>--gold-d</code></td><td><code>#D9A400</code></td></tr><tr><td>暖橙 <code>--amber</code></td><td><code>#C8823C</code></td></tr><tr><td>灰褐 <code>--mute</code></td><td><code>#A79C90</code></td></tr><tr><td>深色块 <code>--dark</code></td><td><code>#1C1714</code></td></tr></tbody></table>
+<h2>字阶（px）</h2>
+<ul><li>50 衬线标题 ／ 23 页头说明 ／ 22 正文与卡片标题 ／ 20 小标签 ／ 18 规范条 ／ 16 注释与图注（最低 16）。</li>
+<li>正文一律 ≥22，注释 ≥16，全站无 15.5px 以下文字（脚本校验）。</li>
+<li>字体栈：思源黑（正文）＋ 思源宋（大标题、公式）系统回退，不引外链字体。</li>
+</ul><h2>四页结构</h2>
+<p>1. <b>为什么需要饭咪</b>：四组数据卡（大字 + 口径注释）＋ 2 张场景图 ＋ 三类需求 ＋「就餐方式」可编辑图表（内联 SVG 柱/条）。</p>
+<p>2. <b>用户旅程</b>：七张不同场景图（<code>M01</code>–<code>M07</code>）＋ 有方向连线，区分「外出偶遇」与「远程喂食」两条路线，每个节点标注人／设备位置、触发者、结果。</p>
+<p>3. <b>产品系统</b>：<code>M19</code> 产品图 ＋「设备↔手机」双向同步分工 ＋ 四区功能（真实 App 单屏 <code>M11</code>/<code>M18</code>/<code>M17</code>/<code>M16</code>，含 <code>M12</code>/<code>M13</code>/<code>M15</code> 流程）＋ 底部深色视觉规范条（色值/圆角/字号/边距）。</p>
+<p>4. <b>FEEL 成长系统</b>：事件筛选漏斗（来源→通过）＋ 四维（E·Engagement 等，滑块示例）＋ 16 型矩阵（行 感受×共情，列 参与×逻辑）＋ 公式 <code>H_t=(1−η)H_{t−1}+η·z_t</code>、<code>P_t=100×clip(0.5+0.2H_t,0,1)</code> ＋ 三条可编辑曲线（η=0.05/0.10/0.20，t=10 转折、跌破 50 标注）。</p>
+<h2>打印要点（踩过的坑）</h2>
+<ul><li>Chrome 打印分页时会把 <code>flex:1</code> / <code>height:100%</code> 的图片容器退化成 <code>height:auto</code>，按图片原始比例撑高，导致整行下移——所有图片容器必须写死实测像素高度（<code>.sysleft figure{height:301.6px}</code>、<code>.flowrow{height:329px}</code>、<code>.p4side figure{height:330.8px}</code>）。</li>
+<li>导出后必须比对 PDF 本身：<code>pdftoppm</code> 渲染单页与屏幕截图做像素差，<code>(diff&gt;40)</code> 比例 &lt;3.5% 视为一致（字形抗锯齿本身 2.5–3.5%）。</li></ul>
+<p style="margin-top:38px"><a href="../preview.html">← 返回四页预览</a>　·　<a href="index.html">完整执行记录</a></p>
+</main></body></html>
